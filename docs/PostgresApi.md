@@ -136,7 +136,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="createPostgresUser"></a>
 # **createPostgresUser**
-> createPostgresUser(postgresId, createPostgresUserRequest)
+> kotlin.Any createPostgresUser(postgresId, createPostgresUserRequest)
 
 Create PostgreSQL User
 
@@ -152,7 +152,8 @@ val apiInstance = PostgresApi()
 val postgresId : kotlin.String = postgresId_example // kotlin.String | 
 val createPostgresUserRequest : CreatePostgresUserRequest =  // CreatePostgresUserRequest | 
 try {
-    apiInstance.createPostgresUser(postgresId, createPostgresUserRequest)
+    val result : kotlin.Any = apiInstance.createPostgresUser(postgresId, createPostgresUserRequest)
+    println(result)
 } catch (e: ClientException) {
     println("4xx response calling PostgresApi#createPostgresUser")
     e.printStackTrace()
@@ -170,7 +171,7 @@ try {
 
 ### Return type
 
-null (empty response body)
+[**kotlin.Any**](kotlin.Any.md)
 
 ### Authorization
 

@@ -219,19 +219,20 @@ open class PostgresApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * Create a new PostgreSQL user for the Render Postgres instance with the provided ID. This becomes the database&#39;s new \&quot;default\&quot; user. 
      * @param postgresId 
      * @param createPostgresUserRequest 
-     * @return void
+     * @return kotlin.Any
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
      * @throws ClientException If the API returns a client error response
      * @throws ServerException If the API returns a server error response
      */
+    @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun createPostgresUser(postgresId: kotlin.String, createPostgresUserRequest: CreatePostgresUserRequest) : Unit {
+    fun createPostgresUser(postgresId: kotlin.String, createPostgresUserRequest: CreatePostgresUserRequest) : kotlin.Any {
         val localVarResponse = createPostgresUserWithHttpInfo(postgresId = postgresId, createPostgresUserRequest = createPostgresUserRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> Unit
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.Any
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -251,15 +252,16 @@ open class PostgresApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * Create a new PostgreSQL user for the Render Postgres instance with the provided ID. This becomes the database&#39;s new \&quot;default\&quot; user. 
      * @param postgresId 
      * @param createPostgresUserRequest 
-     * @return ApiResponse<Unit?>
+     * @return ApiResponse<kotlin.Any?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
+    @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun createPostgresUserWithHttpInfo(postgresId: kotlin.String, createPostgresUserRequest: CreatePostgresUserRequest) : ApiResponse<Unit?> {
+    fun createPostgresUserWithHttpInfo(postgresId: kotlin.String, createPostgresUserRequest: CreatePostgresUserRequest) : ApiResponse<kotlin.Any?> {
         val localVariableConfig = createPostgresUserRequestConfig(postgresId = postgresId, createPostgresUserRequest = createPostgresUserRequest)
 
-        return request<CreatePostgresUserRequest, Unit>(
+        return request<CreatePostgresUserRequest, kotlin.Any>(
             localVariableConfig
         )
     }

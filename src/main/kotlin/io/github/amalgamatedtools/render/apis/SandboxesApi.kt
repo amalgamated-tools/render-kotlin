@@ -365,7 +365,7 @@ open class SandboxesApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * POST /sandbox-groups/{sandboxGroupId}/builds
      * Create sandbox build
-     * Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is &#x60;succeeded&#x60; or &#x60;failed&#x60;. After it succeeds, provide its ID as &#x60;buildId&#x60; when creating a sandbox.  If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build. 
+     * Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is &#x60;succeeded&#x60; or &#x60;failed&#x60;. After it succeeds, provide its ID as &#x60;buildId&#x60; when creating a sandbox.  Render preserves the source image&#39;s package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run &#x60;apt-get&#x60; under an &#x60;allow-list&#x60; network policy (which permits only HTTPS egress), configure &#x60;https://&#x60; apt sources in the source image.  If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build. 
      * @param sandboxGroupId The ID of the sandbox group.
      * @param createSandboxBuildRequest 
      * @return CreateSandboxBuild201Response
@@ -398,7 +398,7 @@ open class SandboxesApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * POST /sandbox-groups/{sandboxGroupId}/builds
      * Create sandbox build
-     * Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is &#x60;succeeded&#x60; or &#x60;failed&#x60;. After it succeeds, provide its ID as &#x60;buildId&#x60; when creating a sandbox.  If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build. 
+     * Start converting an OCI container image into an image that sandboxes can use. New builds run asynchronously. Retrieve the build until its status is &#x60;succeeded&#x60; or &#x60;failed&#x60;. After it succeeds, provide its ID as &#x60;buildId&#x60; when creating a sandbox.  Render preserves the source image&#39;s package repository configuration. If sandboxes created from a custom Debian or Ubuntu image will run &#x60;apt-get&#x60; under an &#x60;allow-list&#x60; network policy (which permits only HTTPS egress), configure &#x60;https://&#x60; apt sources in the source image.  If the group already has a pending, running, or succeeded build for the same name and image digest, Render returns that build. Retrying a failed build starts a new build. 
      * @param sandboxGroupId The ID of the sandbox group.
      * @param createSandboxBuildRequest 
      * @return ApiResponse<CreateSandboxBuild201Response?>
@@ -516,7 +516,7 @@ open class SandboxesApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * POST /sandbox-groups/{sandboxGroupId}/credentials
      * Create sandbox group credential
-     * Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. Requires an admin. You assign the credential ID.  Each group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata.  The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. 
+     * Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. You assign the credential ID.  Each group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata.  The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. 
      * @param sandboxGroupId The ID of the sandbox group.
      * @param createSandboxGroupCredentialRequest 
      * @return ListSandboxGroupCredentials200ResponseInner
@@ -549,7 +549,7 @@ open class SandboxesApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * POST /sandbox-groups/{sandboxGroupId}/credentials
      * Create sandbox group credential
-     * Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. Requires an admin. You assign the credential ID.  Each group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata.  The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. 
+     * Configure a credential for injection into matching outbound HTTPS requests from sandboxes in this group. You assign the credential ID.  Each group supports up to 25 credentials. Current credential settings and secret values have a combined serialized size limit of 200 KiB (204800 bytes). Render retains the current configuration and three distinct prior configurations per credential, with a total storage limit of 1 MiB including version metadata.  The response confirms the configuration was saved. It does not confirm that credential injection is active for a particular sandbox. 
      * @param sandboxGroupId The ID of the sandbox group.
      * @param createSandboxGroupCredentialRequest 
      * @return ApiResponse<ListSandboxGroupCredentials200ResponseInner?>

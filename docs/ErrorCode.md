@@ -96,6 +96,8 @@
 
     * `ErrorCodeMaintenanceInProgress` (value: `"maintenance_in_progress"`)
 
+    * `ErrorCodeSharedFilesystemInUse` (value: `"shared_filesystem_in_use"`)
+
     * `unknown_default_open_api` (value: `"unknown_default_open_api"`)
 
 
