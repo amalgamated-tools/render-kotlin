@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
 /**
  * @param id The ID of the sandbox.
  * @param status The sandbox's current status. Free text: see Scripts/sandbox-quirks.py.
- * @param plan The sandbox's compute plan. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated.
+ * @param plan The sandbox's compute plan. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`, `16c-32g`, `32c-64g`, `32c-128g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated.
  * @param networkPolicy
  * @param region The Render region where the sandbox runs.
  * @param timeoutSeconds The maximum time the sandbox can run continuously, in seconds. The sandbox terminates when this time elapses. If the sandbox is suspended and later resumed, this timeout restarts. A value of 0 disables the runtime timeout. 
@@ -55,7 +55,7 @@ data class RetrieveSandbox200Response (
     @Json(name = "status")
     val status: kotlin.String,
 
-    /* The sandbox's compute plan. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated. */
+    /* The sandbox's compute plan. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`, `16c-32g`, `32c-64g`, `32c-128g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated. */
     @Json(name = "plan")
     val plan: kotlin.String,
 

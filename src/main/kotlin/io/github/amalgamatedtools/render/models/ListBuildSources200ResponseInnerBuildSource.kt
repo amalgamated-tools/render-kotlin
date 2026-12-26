@@ -36,7 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param ownerId ID of the workspace this build source belongs to.
  * @param createdAt
  * @param updatedAt
- * @param serviceLinks Services currently linked to this build source.
+ * @param serviceLinks Services currently linked to this build source, leaving out PR previews.
  * @param projectId ID of the project this build source is scoped to, if any.
  * @param git
  * @param image
@@ -61,7 +61,7 @@ data class ListBuildSources200ResponseInnerBuildSource (
     @Json(name = "updatedAt")
     val updatedAt: java.time.OffsetDateTime,
 
-    /* Services currently linked to this build source. */
+    /* Services currently linked to this build source, leaving out PR previews. */
     @Json(name = "serviceLinks")
     val serviceLinks: kotlin.collections.List<ListBuildSources200ResponseInnerBuildSourceServiceLinksInner>,
 

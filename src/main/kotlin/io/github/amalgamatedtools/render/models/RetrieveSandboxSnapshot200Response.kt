@@ -35,7 +35,7 @@ import com.squareup.moshi.JsonClass
  * @param sourceSandboxId The ID of the sandbox.
  * @param kind The state to capture. A `filesystem` snapshot captures the writable filesystem and can be restored to any plan. A `runtime` snapshot also captures memory and CPU state and must be restored to the source sandbox plan.  Free text: see Scripts/sandbox-quirks.py.
  * @param status The snapshot's current status. Free text: see Scripts/sandbox-quirks.py.
- * @param plan The source sandbox's compute plan when the snapshot was captured. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated.
+ * @param plan The source sandbox's compute plan when the snapshot was captured. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`, `16c-32g`, `32c-64g`, `32c-128g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated.
  * @param requestedAt The timestamp when the snapshot was requested, in ISO 8601 format.
  * @param expiresAt The timestamp after which the snapshot can no longer be retrieved or restored, in ISO 8601 format. Each time you create a sandbox from this snapshot, Render resets its expiration to `ttlSeconds` seconds after that use. For snapshots with no expiration (`ttlSeconds: 0`), this is `9999-12-31T23:59:59Z`. 
  * @param name A case-sensitive name for snapshots in a sandbox group, up to 64 characters. Must not start with `snp-`. Multiple snapshots can share a name. When creating a sandbox by snapshot name, Render uses the most recently created snapshot with that name that is `available` and unexpired. 
@@ -68,7 +68,7 @@ data class RetrieveSandboxSnapshot200Response (
     @Json(name = "status")
     val status: kotlin.String,
 
-    /* The source sandbox's compute plan when the snapshot was captured. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated. */
+    /* The source sandbox's compute plan when the snapshot was captured. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`, `16c-32g`, `32c-64g`, `32c-128g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated. */
     @Json(name = "plan")
     val plan: kotlin.String,
 

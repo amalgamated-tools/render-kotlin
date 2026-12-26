@@ -37,7 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param name A label for the sandbox, such as `my-agent`, up to 64 characters. Names do not have to be unique; use the sandbox ID to identify a specific sandbox. Must not start with `sbx-`. 
  * @param networkPolicy
  * @param exposedPorts Ports exposed through public HTTP/WebSocket ingress, not arbitrary TCP forwarding. Each port may appear once, and at most 10 ports may be exposed. 
- * @param plan The compute plan for the sandbox. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated.
+ * @param plan The compute plan for the sandbox. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`, `16c-32g`, `32c-64g`, `32c-128g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated.
  * @param timeoutSeconds The maximum time the sandbox can run continuously, in seconds. The sandbox terminates when this time elapses. If the sandbox is suspended and later resumed, this timeout restarts.  Use 0 to disable the runtime timeout. Positive values must be between 60 and 2592000 (30 days). Defaults to 86400, or to the source sandbox's runtime timeout when creating a sandbox from a snapshot. 
  * @param idleTimeoutSeconds The number of seconds of inactivity before Render suspends the sandbox. Use 0 to disable automatic idle suspension. Positive values must be between 60 and 86400. Defaults to 900, or to the source sandbox's idle timeout when creating a sandbox from a snapshot. 
  * @param env The environment variables to set when creating the sandbox.
@@ -69,7 +69,7 @@ data class CreateSandboxRequest (
     @Json(name = "exposedPorts")
     val exposedPorts: kotlin.collections.Set<CreateSandboxRequestExposedPortsInner>? = null,
 
-    /* The compute plan for the sandbox. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated. */
+    /* The compute plan for the sandbox. Known values: `starter`, `standard`, `pro`, `1c-2g`, `2c-4g`, `4c-8g`, `8c-16g`, `16c-32g`, `32c-64g`, `32c-128g`. The compute plan for the sandbox. The `starter`, `standard`, and `pro` plans are deprecated. */
     @Json(name = "plan")
     val plan: kotlin.String? = null,
 
